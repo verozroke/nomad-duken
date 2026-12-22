@@ -1,74 +1,66 @@
 <template>
-  <!-- :style="{'background-image': `url('${imageUrl}')`}" -->
-  <v-parallax class="card" :src="imageUrl">
-    <div class="container">
-      <div class="card__overlay"></div>
-      <div class="card__title">{{ brandName }}</div>
-      <v-btn class="card__button" rounded="0" variant="outlined">Смотреть</v-btn>
+  <router-link :to="{ name: 'market', query: { brand: brand.id } }" class="card" :style="{ backgroundColor: brand.color }">
+    <img class="card__picture" :src="picture(brand.cover)" alt="" width="400" height="400" loading="lazy" />
+    <div class="card__text">
+      <h3 class="card__title">{{ brand.title }}</h3>
+      <p>{{ brand.city }}. {{ brand.text }}</p>
+      <span class="card__button">Смотреть</span>
     </div>
-  </v-parallax>
+  </router-link>
 </template>
 
 <script setup>
-defineProps({
-  imageUrl: String,
-  brandName: String
-})
+import { picture } from '@/utils/format'
+
+defineProps({ brand: { type: Object, required: true } })
 </script>
 
 <style lang="scss" scoped>
-.container {
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  transition: 0.2s;
-  justify-content: center;
-  gap: 3em;
-  align-items: center;
-  height: 100%;
-}
 .card {
-  // background-repeat: no-repeat;
-  // background-size: cover;
-  &:hover {
-    .container {
-      opacity: 1;
-      transition: 0.2s;
-    }
-    .card__button,
-    .card__title {
-      transition: 0.2s;
-      opacity: 1;
-      transform: translateY(0);
-    }
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  overflow: hidden;
+  color: #fff;
+
+  &__picture {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
   }
-  position: relative;
-  height: 65vh;
-  // background-position: center;
-  width: 50%;
+  &:hover &__picture {
+    transform: scale(1.05);
+  }
   &__title {
-    z-index: 1;
-    opacity: 0;
-    transform: translateY(200px);
-    transition: 0.2s;
-    font-size: 64px;
-    font-family: 'DM Serif Display', serif;
-    color: #fff;
+    font-size: 30px;
+  }
+  p {
+    margin: 6px 0 14px;
+    font-size: 15px;
   }
   &__button {
-    transition: 0.2s;
-    opacity: 0;
-    transform: translateY(200px);
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid #fff;
   }
-  &__overlay {
-    z-index: 0;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: rgba(0, 0, 0, 0.525);
+  &:hover &__button {
+    background: #fff;
+    color: var(--ink);
+  }
+}
+@media (min-width: 1000px) {
+  .card {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    min-height: 440px;
+    padding: 40px;
+    &__title {
+      font-size: 48px;
+    }
   }
 }
 </style>

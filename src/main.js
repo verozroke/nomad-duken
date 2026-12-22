@@ -1,6 +1,5 @@
+import 'vuetify/styles'
 import '@/assets/styles/nullstyle.css'
-import '@mdi/font/css/materialdesignicons.css'
-import '@fortawesome/fontawesome-free/css/all.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
@@ -8,27 +7,53 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 
-import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
-import * as components from 'vuetify/components'
-import { aliases, mdi } from 'vuetify/lib/iconsets/mdi'
-import * as directives from 'vuetify/directives'
+import {
+  VApp,
+  VBtn,
+  VCarousel,
+  VCarouselItem,
+  VDialog,
+  VExpansionPanel,
+  VExpansionPanels,
+  VForm,
+  VIcon,
+  VSnackbar,
+  VTextarea,
+  VTextField
+} from 'vuetify/components'
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 
 const vuetify = createVuetify({
-  components,
-  directives,
-  icons: {
-    defaultSet: 'mdi',
-    aliases,
-    sets: {
-      mdi
+  components: {
+    VApp,
+    VBtn,
+    VCarousel,
+    VCarouselItem,
+    VDialog,
+    VExpansionPanel,
+    VExpansionPanels,
+    VForm,
+    VIcon,
+    VSnackbar,
+    VTextarea,
+    VTextField
+  },
+  icons: { defaultSet: 'mdi', aliases, sets: { mdi } },
+  theme: {
+    defaultTheme: 'nomad',
+    themes: {
+      nomad: {
+        dark: false,
+        colors: { background: '#ffffff', surface: '#ffffff', primary: '#0b0b0c', secondary: '#a5391f', error: '#a81b1b' }
+      }
     }
+  },
+  defaults: {
+    VBtn: { rounded: 0, variant: 'flat', class: 'btn' },
+    VTextField: { variant: 'outlined', rounded: 0, color: 'primary' },
+    VTextarea: { variant: 'outlined', rounded: 0, color: 'primary' }
   }
 })
 
-const app = createApp(App)
-
-app.use(createPinia())
-app.use(router)
-
-app.use(vuetify).mount('#app')
+createApp(App).use(createPinia()).use(router).use(vuetify).mount('#app')

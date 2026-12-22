@@ -1,72 +1,45 @@
 <script setup>
 import HeaderVue from '@/components/HeaderVue.vue'
 import FooterVue from '@/components/FooterVue.vue'
+import { useNoticeStore } from '@/stores/notice'
+
+const notice = useNoticeStore()
 </script>
 
 <template>
-  <div style="overflow: hidden">
+  <v-app>
     <header-vue />
-    <div class="wrapper">
-      <main>
-        <router-view v-slot="{ Component }">
-          <transition name="routering" mode="out-in">
-            <component :is="Component"></component>
-          </transition>
-        </router-view>
-      </main>
-      <footer-vue />
-    </div>
-  </div>
+    <main>
+      <router-view v-slot="{ Component, route }">
+        <transition name="routering" mode="out-in">
+          <component :is="Component" :key="route.path"></component>
+        </transition>
+      </router-view>
+    </main>
+    <footer-vue />
+    <v-snackbar v-model="notice.shown" :timeout="3500" color="primary" rounded="0">
+      <span role="status">{{ notice.text }}</span>
+      <template #actions>
+        <v-btn v-if="notice.link" variant="text" :to="notice.link.to" @click="notice.shown = false">{{ notice.link.text }}</v-btn>
+      </template>
+    </v-snackbar>
+  </v-app>
 </template>
 
 <style lang="scss">
 main {
   flex: 1 1 auto;
-}
-
-.wrapper {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  min-height: 100vh;
-  background-color: #fff;
+  overflow-x: clip;
 }
 
 .routering {
-  &-enter-from {
-    opacity: 0;
-    transform: translateX(1000px);
-  }
-  &-enter-active {
-    transition: all 0.3s ease-out;
-  }
+  &-enter-from,
   &-leave-to {
     opacity: 0;
-    transform: translateX(-1000px);
   }
+  &-enter-active,
   &-leave-active {
-    transition: all 0.3s ease-in;
-  }
-}
-
-::-webkit-scrollbar {
-  width: 13px;
-
-  background-color: transparent;
-  &-track {
-    background-color: transparent;
-    margin-block: 0.5em;
-  }
-  &-thumb {
-    background-color: rgba(47, 47, 47, 0.836);
-    border-radius: 100vw;
-    transition: 0.4s;
-    border: 4px solid rgba(0, 0, 0, 0);
-    background-clip: padding-box;
-    &:hover {
-      background-color: rgb(28, 28, 28);
-      transition: 0.4s;
-    }
+    transition: opacity 0.15s ease;
   }
 }
 </style>

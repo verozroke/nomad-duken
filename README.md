@@ -1,35 +1,28 @@
-# nomad-duken
+# Nomad Düken
 
-This template should help get you started developing with Vue 3 in Vite.
+Магазин казахских украшений: кольца, браслеты, серьги, ожерелья, амулеты и шолпы. Каталог с поиском и фильтрами, карточка товара, избранное, корзина, оформление и история заказов.
 
-## Recommended IDE Setup
+Vue 3, Vite, Vuetify, Pinia, Vue Router на хешах. Сервера нет: корзина, избранное и заказы лежат в localStorage, оплаты нет.
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
+## Запуск
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
 npm run build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+Сборка в `dist` работает на любом статическом хостинге. На Vercel достаточно импортировать репозиторий, на GitHub Pages сайт выкладывает `.github/workflows/deploy.yml` после пуша в `master`.
 
-```sh
-npm run lint
-```
+## Переменные
+
+Все необязательные, пример в `.env.example`.
+
+- `VITE_BASE`: путь сайта, например `/nomad-duken/`. По умолчанию пути относительные.
+- `VITE_INSTAGRAM`, `VITE_TELEGRAM`, `VITE_WHATSAPP`: ссылки магазина. Пустые кнопки не показываются.
+
+## Где что лежит
+
+- `src/data/products.js`: товары, мастерские и подборки. Мастерские и цены вымышлены.
+- `scripts/draw-jewelry.mjs`: рисует все украшения, `npm run draw` кладёт их в `public/jewelry`.
+- `src/utils/filter.js`: поиск и фильтры. Поиск понимает казахские буквы: «билезик» находит «білезік».
